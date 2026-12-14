@@ -9,6 +9,7 @@ const { HoldingsModel } = require("./model/HoldingsModel");
 
 const { PositionsModel } = require("./model/PositionsModel");
 const { OrdersModel } = require("./model/OrdersModel");
+const { UserModel } = require("./model/UserModel");
 
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
@@ -27,11 +28,65 @@ app.use(cors({
 
     return callback(null, false);
   },
+  credentials: true,
 }));
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && !allowedOrigins.includes(origin)) {
+    return res.status(403).json({ error: "This origin is not allowed" });
+  }
+  return next();
+});
 app.use(bodyParser.json());
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok", database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" });
+});
+
+app.post("/signup", async (req, res) => {
+  const fullName = typeof req.body.fullName === "string" ? req.body.fullName.trim() : "";
+  const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+  const mobile = typeof req.body.mobile === "string" ? req.body.mobile.trim() : "";
+  const password = typeof req.body.password === "string" ? req.body.password : "";
+
+  if (
+    fullName.length < 2 ||
+    fullName.length > 100 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !/^\d{10}$/.test(mobile) ||
+    password.length < 8 ||
+    password.length > 128
+  ) {
+    return res.status(400).json({ error: "Enter a valid name, email, mobile number, and password (8-128 characters)" });
+  }
+
+  try {
+    const user = await UserModel.register(
+      new UserModel({ fullName, email, mobile }),
+      password
+    );
+
+    return res.status(201).json({
+      message: "Account created successfully",
+      user: {
+        id: user._id,
+        fullName: user.fullName,
+        email: user.email,
+        mobile: user.mobile,
+      },
+    });
+  } catch (error) {
+    if (error.name === "UserExistsError" || error.code === 11000) {
+      return res.status(409).json({ error: "An account with this email already exists" });
+    }
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({ error: "Please check your signup details" });
+    }
+
+    console.error("Unable to create account:", error.message);
+    return res.status(500).json({ error: "Unable to create account" });
+  }
 });
 
 // app.get("/addHoldings", async (req, res) => {

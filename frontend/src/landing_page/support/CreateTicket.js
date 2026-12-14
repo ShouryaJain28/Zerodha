@@ -20,8 +20,6 @@ const categories = [
     description: "Profile, security, and account settings",
     topics: [
       "Update your profile",
-      "Reset your password",
-      "Enable two-factor authentication",
       "Close or transfer your account",
       "Change your registered details",
     ],
@@ -35,7 +33,7 @@ const categories = [
       "Place an order on Kite",
       "Understand order types",
       "Intraday margins",
-      "Kite login and access issues",
+      "Kite access",
     ],
   },
   {

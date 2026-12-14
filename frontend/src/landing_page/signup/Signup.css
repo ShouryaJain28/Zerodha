@@ -186,14 +186,12 @@
   margin: 0;
 }
 
-.terms a,
-.login-section a {
+.terms a {
   color: #387ed1;
   text-decoration: none;
 }
 
-.terms a:hover,
-.login-section a:hover {
+.terms a:hover {
   text-decoration: underline;
 }
 
@@ -210,6 +208,9 @@
   font-weight: 600;
   cursor: pointer;
   transition: 0.25s;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
 }
 
 .signup-button span {
@@ -222,17 +223,31 @@
   transform: translateY(-2px);
 }
 
-/* Login */
-
-.login-section {
-  text-align: center;
-  margin-top: 25px;
-  font-size: 13px;
-  color: #777;
+.signup-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
 }
 
-.login-section a {
-  font-weight: 600;
+.dashboard-link {
+  display: block;
+}
+
+.signup-feedback:empty {
+  display: none;
+}
+
+.signup-feedback p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.signup-error {
+  color: #b42318;
+}
+
+.signup-success {
+  color: #16794b;
 }
 
 .secure-note {

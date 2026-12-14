@@ -324,6 +324,47 @@ hr {
   font-weight: 300;
 }
 
+.profile-button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.sign-out-label {
+  color: #387ed1;
+  font-size: 0.75rem;
+  margin-left: 8px;
+}
+
+.dashboard-auth-message {
+  max-width: 460px;
+  margin: 15vh auto;
+  padding: 32px;
+  color: #444;
+  text-align: center;
+}
+
+.dashboard-auth-message h1 {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.dashboard-auth-message a,
+.dashboard-auth-message button {
+  display: inline-block;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 4px;
+  padding: 12px 18px;
+  background: #387ed1;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 /* sudo selectors */
 
 .menu:hover {

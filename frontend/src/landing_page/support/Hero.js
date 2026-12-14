@@ -6,7 +6,7 @@ function Hero({ searchTerm, onSearchChange }) {
     "Account opening",
     "F&O activation",
     "Add funds",
-    "Kite login",
+    "Trading on Kite",
   ];
 
   return (

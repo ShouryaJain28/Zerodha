@@ -1,0 +1,18 @@
+{
+  "planHash": "3f1605285feda9c19e495c2e5cf15411f087a9874291b9d6e1f407cfc07ae8cf",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-14T13:49:49.6628458Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": false,
+  "runningStep": "landing-page-http-200",
+  "partialOutput": "invocation cancelled while waiting for http://localhost:3000/\n--- server output ---\n\r\n\u003E frontend@0.1.0 start\r\n\u003E react-scripts start\r\n\r\nBrowserslist: caniuse-lite is outdated. Please run:\r\n  npx update-browserslist-db@latest\r\n  Why you should do it regularly: https://github.com/browserslist/update-db#readme\r\n(node:25652) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: \u0027onAfterSetupMiddleware\u0027 option is deprecated. Please use the \u0027setupMiddlewares\u0027 option.\r\n(Use \u0060node --trace-deprecation ...\u0060 to show where the warning was created)\r\n(node:25652) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: \u0027onBeforeSetupMiddleware\u0027 option is deprecated. Please use the \u0027setupMiddlewares\u0027 option.\r\nStarting the development server...\r\n\r\n\u001B[0;33mOne of your dependencies, babel-preset-react-app, is importing the\r\n\u0022@babel/plugin-proposal-private-property-in-object\u0022 package without\r\ndeclaring it in its dependencies. This is currently working because\r\n\u0022@babel/plugin-proposal-private-property-in-object\u0022 is already in your\r\nnode_modules folder for unrelated reasons, but it \u001B[1mmay break at any time\u001B[0;33m.\r\n\r\nbabel-preset-react-app is part of the create-react-app project, \u001B[1mwhich\r\nis not maintianed anymore\u001B[0;33m. It is thus unlikely that this bug will\r\never be fixed. Add \u0022@babel/plugin-proposal-private-property-in-object\u0022 to\r\nyour devDependencies to work around this error. This will make this message\r\ngo away.\u001B[0m\r\n  \r\n",
+  "cleanupCompleted": true,
+  "result": {
+    "setupSucceeded": false,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [],
+    "executions": []
+  }
+}
